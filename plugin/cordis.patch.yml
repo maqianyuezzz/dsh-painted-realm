@@ -1,0 +1,5 @@
+# 随包分发清单 —— 由 package.json 的 dsh.bundle.patch 引用。
+# 安装本插件后自动挂入 profile boot graph，无需手动编辑用户的 cordis.patch.yml。
+- insert:
+    - id: dsh-painted-realm
+      name: "dsh-painted-realm"

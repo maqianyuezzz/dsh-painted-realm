@@ -1,0 +1,73 @@
+MIT License
+
+Copyright (c) 2026 DSH 画境 (dsh-painted-realm) Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+SCOPE OF THIS LICENSE / 本许可的适用范围
+================================================================================
+
+The MIT License above applies ONLY to the plugin source code and the original
+design tokens defined in this repository, namely:
+
+  适用 MIT 的部分：
+    - plugin/src/**
+    - plugin/lib/*.js
+    - plugin/scripts/**
+    - plugin/package.json, plugin/cordis.patch.yml
+    - theme color tokens, geometric SVG scenes, UI styles and interaction
+      logic authored by this project
+
+It does NOT apply to the following bundled assets, which are licensed
+separately. 以下素材不适用 MIT，各自遵循独立许可：
+
+1. Bundled Fonts — SIL Open Font License 1.1
+   plugin/assets/fonts/NotoSerifVariable.woff2   (Noto Serif, Google / Noto Project Authors)
+   plugin/assets/fonts/InterVariable.woff2       (Inter, The Inter Project Authors)
+   plugin/assets/fonts/JetBrainsMonoVariable.woff2 (JetBrains Mono, JetBrains s.r.o.)
+   Full license text: plugin/assets/fonts/OFL.txt
+   The fonts may be bundled and redistributed with software, but may not be
+   sold on their own, and must remain under OFL-1.1.
+
+2. AI-Girl Mascot Artwork — CC BY-NC-SA 4.0
+   plugin/assets/mascots/*, mascots-final/*, docs/screenshots/*, and the
+   character imagery under docs/mascot-provenance/
+   These are derivative fan works based on the AI-girl character designs by
+   ZipZipPipe (Bilibili UID 4168597, Pixiv UID 18604994), with the original
+   DeepSeek whale-girl OC "Mingyue (溟月)" created by 上善无形, and character
+   turnaround sheets assembled by lmy414 (https://github.com/lmy414/ai-girl-stickers).
+   They are licensed under CC BY-NC-SA 4.0
+   (https://creativecommons.org/licenses/by-nc-sa/4.0/):
+   attribution required, NON-COMMERCIAL USE ONLY, share-alike.
+   Commercial use of these character images is NOT permitted.
+
+3. Scene Background Images — CC BY 4.0
+   plugin/assets/bg/anime/*.webp, plugin/assets/bg/pixel/*.webp
+   AI-generated from prompts authored by this project; released under
+   CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+   Attribution: "DSH 画境 / dsh-painted-realm".
+
+4. Documentation — CC BY 4.0
+   README.md, CHANGELOG.md, CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md,
+   THIRD_PARTY_NOTICES.md, BACKGROUND_COPYRIGHT.md, and all Markdown files
+   under docs/ and plugin/.
+
+See THIRD_PARTY_NOTICES.md for the complete attribution, provenance records,
+and trademark disclaimers. 完整版权溯源与商标免责声明见 THIRD_PARTY_NOTICES.md。

@@ -1,0 +1,67 @@
+{
+  "name": "dsh-painted-realm",
+  "version": "1.1.0",
+  "description": "DSH「画境 / Painted Realm」高定外观插件（海屿 / 晨曦 / 云穹 / 青釉 / 星穹），支持 4 套全窗画风、侧边栏样式与磨砂质感（含全透明与滑杆）、6 种对话背景、「画境 / 原版」对话排版与零侵入一键熔断。",
+  "type": "module",
+  "license": "MIT",
+  "author": "DSH 画境 Contributors",
+  "icon": "assets/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maqianyuezzz/dsh-painted-realm.git"
+  },
+  "homepage": "https://github.com/maqianyuezzz/dsh-painted-realm#readme",
+  "bugs": {
+    "url": "https://github.com/maqianyuezzz/dsh-painted-realm/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "theme",
+    "plugin",
+    "appearance",
+    "cordis"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "dsh": ">=0.2.0"
+  },
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ],
+      "immediately": true
+    }
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "assets",
+    "cordis.patch.yml",
+    "package.json",
+    "LICENSE",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "sync": "node scripts/sync-themes.mjs",
+    "build": "node scripts/sync-themes.mjs && node scripts/build-client.mjs",
+    "pack": "npm run build && node -e \"import('node:fs').then(fs => fs.mkdirSync('dist', { recursive: true }))\" && npm pack --pack-destination dist"
+  }
+}

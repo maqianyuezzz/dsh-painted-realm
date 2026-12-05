@@ -1,0 +1,29 @@
+# 默认：文本文件按 LF 处理，便于跨平台协作
+* text=auto eol=lf
+
+# 源码与配置
+*.js      text eol=lf
+*.mjs     text eol=lf
+*.json    text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.md      text eol=lf
+*.txt     text eol=lf
+
+# 二进制资源：禁止行尾转换与文本 diff
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.webp    binary
+*.gif     binary
+*.woff2   binary
+*.woff    binary
+*.ttf     binary
+*.otf     binary
+*.tgz     binary
+*.zip     binary
+
+# 构建产物与打包文件不参与语言统计
+plugin/lib/client.js     linguist-generated=true
+plugin/lib/theme-data.json linguist-generated=true
+plugin/dist/**           linguist-vendored=true

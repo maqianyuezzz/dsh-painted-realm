@@ -1,0 +1,43 @@
+name: 功能建议 / Feature Request
+description: 提出一个新功能或改进想法
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提建议前请先看看 README 的特性列表，确认不是已有功能。
+
+        也请考虑：本插件坚持**零侵入、零网络请求、零运行时依赖**，与此冲突的想法可能无法采纳。
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你遇到的不便
+      description: 描述场景，而不是直接描述方案。比如「切主题时总要进两层设置，太麻烦」
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 你希望的方案
+      description: 如果有具体想法，描述一下交互与视觉效果
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 考虑过的替代方案
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索过现有 Issue，没有重复
+          required: true
+        - label: 这个建议不需要引入网络请求或运行时依赖
+          required: true

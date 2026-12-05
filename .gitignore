@@ -1,0 +1,47 @@
+# ---- 系统 ----
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ---- 依赖 ----
+node_modules/
+.pnpm-store/
+
+# ---- 构建产物 ----
+plugin/dist/
+*.tgz
+*.tsbuildinfo
+
+# ---- 本地临时/验收产物 ----
+output/
+tmp/
+HANDOFF_*.md
+*.log
+*.tmp
+
+# ---- 压缩包与编辑器备份（防误传）----
+# 素材打包发给别人后容易忘记删，一 git add -A 就会连几百 MB 一起传上去
+*.zip
+*.7z
+*.rar
+# 部分编辑器（gedit / Vim / Emacs）会在同目录留一个 xxx~ 的备份副本
+*~
+
+# ---- 环境与凭据（永远不要提交）----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*密钥*
+
+# ---- 编辑器 ----
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp

@@ -1,0 +1,75 @@
+name: Bug 报告 / Bug Report
+description: 报告一个可复现的问题
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索是否已有同类 Issue，并确认问题发生在**启用本插件时**、且「暂停美化」后消失。
+
+        ⚠️ 截图请先给个人会话内容、用户名、本地路径打码。
+
+  - type: input
+    id: plugin-version
+    attributes:
+      label: 插件版本
+      description: 见 `plugin/package.json` 的 version，或设置页底部
+      placeholder: 1.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: dsh-version
+    attributes:
+      label: DSH 版本
+      placeholder: 0.x.x
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统
+      placeholder: Windows 11 23H2 / macOS 15.2 / Ubuntu 24.04
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 现象描述
+      description: 看到了什么异常？期望是什么？
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 设置 → 画境
+        2. 画风切到「像素」
+        3. 对话背景切到「气泡」
+        4. 看到 …
+    validations:
+      required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图 / 录屏
+      description: 直接拖拽图片到此处。视觉问题几乎必须带图。
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索过现有 Issue，没有重复
+          required: true
+        - label: 点击「暂停美化」后问题消失（说明与本插件相关）
+          required: true
+        - label: 截图中已对个人隐私内容打码
+          required: true

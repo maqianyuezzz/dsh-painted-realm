@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build & verify plugin
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugin
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build from source
+        run: npm run build
+
+      - name: Verify build artifacts are reproducible
+        run: |
+          # 构建产物内嵌 generatedAt 时间戳，比较前先归一化，避免误报
+          for f in lib/client.js lib/theme-data.json; do
+            if git cat-file -e "HEAD:./$f" 2>/dev/null; then
+              git show "HEAD:./$f" | sed 's/"generatedAt": "[^"]*"/"generatedAt": "X"/' > "/tmp/committed-$(basename "$f")"
+              sed 's/"generatedAt": "[^"]*"/"generatedAt": "X"/' "$f" > "/tmp/built-$(basename "$f")"
+              if ! diff -q "/tmp/committed-$(basename "$f")" "/tmp/built-$(basename "$f")" > /dev/null; then
+                echo "::error::$f 与 src/ 不同步。请在本地运行 npm run build 并提交产物。"
+                diff "/tmp/committed-$(basename "$f")" "/tmp/built-$(basename "$f")" | head -40
+                exit 1
+              fi
+              echo "$f OK"
+            fi
+          done
+
+      - name: Verify asset integrity
+        run: |
+          python3 - <<'PY'
+          import hashlib, pathlib, sys
+          root = pathlib.Path('assets')
+          expected_bg = 20
+          bg = list((root / 'bg' / 'anime').glob('*.webp')) + list((root / 'bg' / 'pixel').glob('*.webp'))
+          mascots = list((root / 'mascots').glob('*.png')) + list((root / 'mascots').glob('*.webp')) + list((root / 'mascots').glob('*.gif'))
+          fonts = list((root / 'fonts').glob('*.woff2'))
+          print(f'backgrounds: {len(bg)} (expect {expected_bg})')
+          print(f'mascots: {len(mascots)} (expect 10)')
+          print(f'fonts: {len(fonts)} (expect 3)')
+          ok = len(bg) == expected_bg and len(mascots) == 10 and len(fonts) == 3
+          if not ok:
+              print('::error::资源数量不符')
+              sys.exit(1)
+          PY
+
+  link-check:
+    name: Docs link check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check relative markdown links
+        run: |
+          python3 - <<'PY'
+          import os, re, sys, urllib.parse
+          bad = []
+          for dp, dn, fn in os.walk('.'):
+              dn[:] = [d for d in dn if d not in {'.git', 'node_modules', 'dist'}]
+              for f in fn:
+                  if not f.lower().endswith('.md'):
+                      continue
+                  p = os.path.join(dp, f)
+                  t = open(p, encoding='utf-8').read()
+                  for m in re.finditer(r'\[[^\]]*\]\((?!https?:|#|mailto:)([^)]+)\)', t):
+                      link = m.group(1).split('#')[0].strip()
+                      if not link:
+                          continue
+                      tgt = os.path.normpath(os.path.join(dp, urllib.parse.unquote(link)))
+                      if not os.path.exists(tgt):
+                          bad.append(f'{p}: {link}')
+          if bad:
+              print('\n'.join(bad))
+              print(f'::error::{len(bad)} 处死链')
+              sys.exit(1)
+          print('all relative links OK')
+          PY
