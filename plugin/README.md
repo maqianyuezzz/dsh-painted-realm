@@ -4,6 +4,15 @@
 
 基于 `@deepseek-ai/cordis` 官方插件契约实现，**严禁也不修改 DSH 安装目录下的任何官方文件**。完整集成 5 套高定主题（海屿 / 晨曦 / 云穹 / 青釉 / 星穹）、昼夜双模式、4 套全窗画风、侧边栏样式与磨砂质感（含全透明无界与双精细滑杆）、6 种对话背景、「画境 / 原版」对话排版切换，以及可收放像素风吉祥物与全场景快捷浮层。
 
+## 安装
+
+```bash
+dsh plugin --profile desktop add dsh-painted-realm
+```
+
+> Web 版把 `desktop` 换成 `web`；安装后重启 DSH 即可生效。
+> 源码、完整说明与实机截图：[GitHub 仓库](https://github.com/maqianyuezzz/dsh-painted-realm)。
+
 ## 核心特性（v1.1.0）
 
 - **五套主题 × 昼夜双模式**：成对提供 `{ light, dark }` 官方 `--dsw-*` 设计令牌与场景变量，搭配左侧选中会话专属呼吸/粒子动效。

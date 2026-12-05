@@ -1,6 +1,7 @@
 # DSH 画境 · Painted Realm（dsh-painted-realm）
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![npm](https://img.shields.io/npm/v/dsh-painted-realm.svg)](https://www.npmjs.com/package/dsh-painted-realm)
 [![Mascots: CC BY-NC-SA 4.0](https://img.shields.io/badge/mascots-CC%20BY--NC--SA%204.0-lightgrey.svg)](./THIRD_PARTY_NOTICES.md)
 [![Price: Free](https://img.shields.io/badge/price-100%25%20free-brightgreen.svg)](./THIRD_PARTY_NOTICES.md#10-赞助说明--sponsorship)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)](#安装与使用)
@@ -83,18 +84,36 @@
 
 ## 安装与使用
 
-### 安装插件（从 GitHub Release 或本地构建安装）
+### 安装插件
 
-方式 A：直接通过本地构建 `.tgz` 安装：
-```powershell
-# 1. 进入 plugin 目录安装依赖并构建打包
-cd plugin
-npm install
-npm run pack
+**方式 A（推荐）：一行命令，从 npm 安装**
+
+```bash
+dsh plugin --profile desktop add dsh-painted-realm
+```
+
+> Web 版把 `desktop` 换成 `web`。安装后重启 DSH 即可生效。
+
+**方式 B：从 GitHub Release 下载安装包**
+
+到 [Releases](https://github.com/maqianyuezzz/dsh-painted-realm/releases) 下载 `dsh-painted-realm-1.1.0.tgz`，然后：
+
+```bash
+dsh plugin --profile desktop add ./dsh-painted-realm-1.1.0.tgz
+```
+
+**方式 C：从源码构建**
+
+```bash
+# 1. 克隆并构建打包
+git clone https://github.com/maqianyuezzz/dsh-painted-realm.git
+cd dsh-painted-realm/plugin
+npm install && npm run pack
 
 # 2. 使用 DSH CLI 安装到本地 profile（以 desktop 为例）
-dsh plugin --profile desktop add .\dist\dsh-painted-realm-1.1.0.tgz
+dsh plugin --profile desktop add ./dist/dsh-painted-realm-1.1.0.tgz
 ```
+
 安装完成后重启 DSH 桌面端即可生效。
 
 ### 快捷操作

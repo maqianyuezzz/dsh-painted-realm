@@ -12,7 +12,7 @@
   if (!loader || typeof loader.load !== 'function') return;
 
   const THEME_DATA = {
-  "generatedAt": "2026-12-05T03:08:02.766Z",
+  "generatedAt": "2026-12-05T04:36:04.163Z",
   "baseRadii": {
     "xs": 4,
     "sm": 8,
